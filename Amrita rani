@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Someone Special ♡</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg,#ffe4ed,#fff,#fbd5e3);
+  font-family: Georgia,serif;
+  color: #a64d70;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+.card {
+  background: rgba(255,255,255,.85);
+  padding: 35px 22px;
+  border-radius: 25px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 10px 35px #d98aa955;
+}
+
+h1 {
+  color: #d65d89;
+  font-size: 34px;
+}
+
+.heart {
+  font-size: 55px;
+  animation: beat 1.3s infinite;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.2); }
+}
+
+p {
+  line-height: 1.9;
+  font-size: 16px;
+}
+
+button {
+  background: #e98aaa;
+  border: none;
+  border-radius: 30px;
+  color: white;
+  padding: 14px 22px;
+  font-size: 16px;
+  margin-top: 15px;
+  cursor: pointer;
+}
+
+#secret {
+  display: none;
+  background: #fff0f5;
+  padding: 18px;
+  border-radius: 18px;
+  margin-top: 22px;
+}
+
+.floating {
+  position: fixed;
+  top: -20px;
+  animation: fall 7s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div class="heart">♡</div>
+
+  <p>✧ A LITTLE SURPRISE FOR YOU ✧</p>
+
+  <h1>Happy New Year 2027!</h1>
+
+  <p>
+    Dear Someone Special,
+    <br><br>
+    Another year begins, and I hope
+    it brings you beautiful memories,
+    endless happiness and countless
+    reasons to smile.
+  </p>
+
+  <p>
+    If I could make one wish for you,
+    it would be a year full of peace,
+    success and everything your heart
+    dreams of. ♡
+  </p>
+
+  <button onclick="openLetter()">
+    Open your secret letter 💌
+  </button>
+
+  <div id="secret">
+    <h2>Just for you ♡</h2>
+    <p>
+      You are one of the sweetest
+      parts of my little world.
+      <br><br>
+      Thank you for making some
+      ordinary moments unforgettable.
+      <br><br>
+      Let's make beautiful memories
+      in this new year too.
+      <br><br>
+      Always keep smiling! 🌷
+    </p>
+    <h3>With lots of wishes ♡</h3>
+  </div>
+
+  <p style="font-size:13px;margin-top:25px;">
+    Made with a little pink magic 🎀
+  </p>
+
+</div>
+
+<script>
+function openLetter() {
+  document.getElementById("secret").style.display = "block";
+}
+
+for(let i=0;i<18;i++){
+  let h=document.createElement("div");
+  h.className="floating";
+  h.innerHTML=["♡","♥","✧","✨"][i%4];
+  h.style.left=Math.random()*100+"%";
+  h.style.animationDelay=Math.random()*7+"s";
+  h.style.animationDuration=(5+Math.random()*5)+"s";
+  document.body.appendChild(h);
+}
+</script>
+
+</body>
+</html>
